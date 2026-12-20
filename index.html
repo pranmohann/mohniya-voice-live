@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Pooja Choudhary!</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1a0b2e, #3b1c5a, #ff4d6d);
+      color: #fff;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 24px;
+      padding: 40px 28px;
+      max-width: 460px;
+      width: 100%;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+      position: relative;
+      z-index: 2;
+    }
+
+    .lock-icon {
+      font-size: 64px;
+      margin-bottom: 16px;
+      animation: bounce 2s infinite;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(255, 77, 109, 0.6);
+    }
+
+    p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      opacity: 0.92;
+      margin-bottom: 24px;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .time-box {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 14px 12px;
+      border-radius: 14px;
+      min-width: 72px;
+    }
+
+    .time-box span {
+      display: block;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #ffd166;
+    }
+
+    .time-box small {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    #surprise-screen {
+      display: none;
+    }
+
+    .cake {
+      font-size: 76px;
+      margin-bottom: 14px;
+      animation: pop 1.2s ease-in-out infinite alternate;
+    }
+
+    .bday-title {
+      font-size: 2.15rem;
+      background: linear-gradient(to right, #ffd166, #ff99c8, #a9def9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 14px;
+    }
+
+    .note {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 18px;
+      border-radius: 16px;
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-top: 16px;
+    }
+
+    .signature {
+      margin-top: 14px;
+      font-weight: bold;
+      color: #ffd166;
+      font-size: 1.05rem;
+      letter-spacing: 0.5px;
+    }
+
+    .btn {
+      margin-top: 22px;
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      background: #ffd166;
+      color: #1a0b2e;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pop {
+      from { transform: scale(1); }
+      to { transform: scale(1.12); }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="confetti"></canvas>
+
+  <!-- LOCKED SCREEN (26 Dec se pehle) -->
+  <div class="card" id="locked-screen">
+    <div class="lock-icon">🔒</div>
+    <h1>Wait... Abhi Nahi!</h1>
+    <p><strong>Mohniya Voice Live</strong> ki taraf se ek special surprise lock hai. Ye Surprise <strong>26 December</strong> ko hi open hoga!</p>
+    <div class="countdown">
+      <div class="time-box"><span id="days">00</span><small>Days</small></div>
+      <div class="time-box"><span id="hours">00</span><small>Hrs</small></div>
+      <div class="time-box"><span id="minutes">00</span><small>Min</small></div>
+      <div class="time-box"><span id="seconds">00</span><small>Sec</small></div>
+    </div>
+  </div>
+
+  <!-- SURPRISE SCREEN (26 Dec ko open hoga) -->
+  <div class="card" id="surprise-screen">
+    <div class="cake">🎂</div>
+    <h1 class="bday-title">Happy Birthday, Pooja Choudhary!</h1>
+    <p>Finally wait khatam hua! Aaj ka din sirf aur sirf aapke naam hai. 🎉✨</p>
+    <div class="note">
+      Happy Birthday, Dear POOJA! Zindagi ke har mor par aapki dosti aur hasi ne din roshan kiya hai. Dua hai agla saal aapko woh sab de jiska aapne sapna dekha hai— khushi, sukoon aur bohot saari kamyabi.
+      <div class="signature">~pran</div>
+    </div>
+    <button class="btn" onclick="launchConfetti()">More Celebration! 🎊</button>
+  </div>
+
+  <script>
+    const targetDate = new Date("2026-12-26T00:00:00+05:30").getTime();
+    const urlParams = new URLSearchParams(window.location.search);
+    const isPreview = urlParams.get("preview") === "true";
+
+    const lockedScreen = document.getElementById("locked-screen");
+    const surpriseScreen = document.getElementById("surprise-screen");
+
+    function showSurprise() {
+      lockedScreen.style.display = "none";
+      surpriseScreen.style.display = "block";
+      launchConfetti();
+    }
+
+    function updateTimer() {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0 || isPreview) {
+        clearInterval(timerInterval);
+        showSurprise();
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = String(days).padStart(2, "0");
+      document.getElementById("hours").innerText = String(hours).padStart(2, "0");
+      document.getElementById("minutes").innerText = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").innerText = String(seconds).padStart(2, "0");
+    }
+
+    const timerInterval = setInterval(updateTimer, 1000);
+    updateTimer();
+
+    const canvas = document.getElementById("confetti");
+    const ctx = canvas.getContext("2d");
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    let particles = [];
+    const colors = ["#ffd166", "#ef476f", "#06d6a0", "#118ab2", "#ffffff", "#ff99c8"];
+
+    function launchConfetti() {
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * -canvas.height,
+          r: Math.random() * 6 + 4,
+          d: Math.random() * 10 + 2,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10 - 5,
+          tiltAngle: 0,
+          tiltAngleIncremental: Math.random() * 0.07 + 0.05
+        });
+      }
+      if (!animating) {
+        animating = true;
+        draw();
+      }
+    }
+
+    let animating = false;
+    function draw() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.lineWidth = p.r;
+        ctx.strokeStyle = p.color;
+        ctx.moveTo(p.x + p.tilt + p.r / 2, p.y);
+        ctx.lineTo(p.x + p.tilt, p.y + p.tilt + p.r / 2);
+        ctx.stroke();
+
+        p.tiltAngle += p.tiltAngleIncremental;
+        p.y += (Math.cos(p.d) + 3 + p.r / 2) / 2;
+        p.tilt = Math.sin(p.tiltAngle) * 15;
+
+        if (p.y > canvas.height) {
+          particles.splice(i, 1);
+        }
+      });
+
+      if (particles.length > 0) {
+        requestAnimationFrame(draw);
+      } else {
+        animating = false;
+      }
+    }
+
+    window.addEventListener("resize", () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
